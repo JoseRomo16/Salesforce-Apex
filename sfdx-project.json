@@ -1,8 +1,12 @@
 {
   "packageDirectories": [
     {
-      "path": "force-app",
+      "path": "NesponChallenge/force-app",
       "default": true
+    },
+    {
+      "path": "force-app",
+      "default": false
     }
   ],
   "name": "SalesforceProject",

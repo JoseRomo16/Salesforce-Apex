@@ -1,6 +1,6 @@
 <template>
     <lightning-card title="Account Level Manager" icon-name="standard:account">
-        
+
         <!-- Spinner -->
         <div if:true={isLoading}>
             <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
@@ -10,39 +10,38 @@
             <!-- Global Filters -->
             <div class="slds-grid slds-gutters slds-var-m-bottom_medium">
                 <div class="slds-col slds-size_1-of-3">
-                    <lightning-input type="text" label="Search by Name" value={filterName} onchange={handleNameChange}></lightning-input>
+                    <lightning-input data-id="search-name" type="text" label="Search by Name" value={filterName}
+                        onchange={handleNameChange}></lightning-input>
                 </div>
                 <div class="slds-col slds-size_1-of-3">
-                    <lightning-input type="text" label="Search by Phone" value={filterPhone} onchange={handlePhoneChange}></lightning-input>
+                    <lightning-input data-id="search-phone" type="text" label="Search by Phone" value={filterPhone}
+                        onchange={handlePhoneChange}></lightning-input>
                 </div>
                 <div class="slds-col slds-size_1-of-3">
-                    <lightning-combobox label="Filter by Owner" value={filterOwner} options={ownerOptions} onchange={handleOwnerChange} placeholder="All Owners"></lightning-combobox>
+                    <lightning-combobox data-id="filter-owner" label="Filter by Owner" value={filterOwner}
+                        options={ownerOptions} onchange={handleOwnerChange}
+                        placeholder="All Owners"></lightning-combobox>
                 </div>
             </div>
 
             <!-- Action Button -->
             <div class="slds-var-m-bottom_medium">
-                <lightning-button variant="brand" label="Update Account Level" title="Update Account Level" onclick={openModal} disabled={isUpdateDisabled}></lightning-button>
+                <lightning-button variant="brand" label="Update Account Level" title="Update Account Level"
+                    onclick={openModal} disabled={isUpdateDisabled}></lightning-button>
             </div>
 
             <!-- Level 1 Table -->
             <h2 class="slds-text-heading_medium slds-var-m-bottom_small">Level 1 Accounts</h2>
             <div style="height: 300px;">
-                <lightning-datatable
-                    key-field="Id"
-                    data={paginatedLevel1Accounts}
-                    columns={columns}
-                    default-sort-direction="asc"
-                    sorted-direction={sortDirectionLv1}
-                    sorted-by={sortedByLv1}
-                    onsort={handleSortLv1}
-                    onrowselection={handleRowSelectionLv1}
-                    selected-rows={selectedRowIdsLv1}>
+                <lightning-datatable key-field="Id" data={paginatedLevel1Accounts} columns={columns}
+                    default-sort-direction="asc" sorted-direction={sortDirectionLv1} sorted-by={sortedByLv1}
+                    onsort={handleSortLv1} onrowselection={handleRowSelectionLv1} selected-rows={selectedRowIdsLv1}>
                 </lightning-datatable>
             </div>
             <!-- Pagination Controls Level 1 -->
             <div class="slds-grid slds-grid_align-spread slds-var-m-top_x-small slds-var-m-bottom_medium">
-                <lightning-button label="Previous" disabled={isFirstPageLv1} onclick={handlePreviousLv1}></lightning-button>
+                <lightning-button label="Previous" disabled={isFirstPageLv1}
+                    onclick={handlePreviousLv1}></lightning-button>
                 <span>Page {currentPgLv1} of {totalPgLv1}</span>
                 <lightning-button label="Next" disabled={isLastPageLv1} onclick={handleNextLv1}></lightning-button>
             </div>
@@ -50,21 +49,15 @@
             <!-- Level 2 Table -->
             <h2 class="slds-text-heading_medium slds-var-m-bottom_small">Level 2 Accounts</h2>
             <div style="height: 300px;">
-                <lightning-datatable
-                    key-field="Id"
-                    data={paginatedLevel2Accounts}
-                    columns={columns}
-                    default-sort-direction="asc"
-                    sorted-direction={sortDirectionLv2}
-                    sorted-by={sortedByLv2}
-                    onsort={handleSortLv2}
-                    onrowselection={handleRowSelectionLv2}
-                    selected-rows={selectedRowIdsLv2}>
+                <lightning-datatable key-field="Id" data={paginatedLevel2Accounts} columns={columns}
+                    default-sort-direction="asc" sorted-direction={sortDirectionLv2} sorted-by={sortedByLv2}
+                    onsort={handleSortLv2} onrowselection={handleRowSelectionLv2} selected-rows={selectedRowIdsLv2}>
                 </lightning-datatable>
             </div>
             <!-- Pagination Controls Level 2 -->
             <div class="slds-grid slds-grid_align-spread slds-var-m-top_x-small">
-                <lightning-button label="Previous" disabled={isFirstPageLv2} onclick={handlePreviousLv2}></lightning-button>
+                <lightning-button label="Previous" disabled={isFirstPageLv2}
+                    onclick={handlePreviousLv2}></lightning-button>
                 <span>Page {currentPgLv2} of {totalPgLv2}</span>
                 <lightning-button label="Next" disabled={isLastPageLv2} onclick={handleNextLv2}></lightning-button>
             </div>
@@ -73,17 +66,21 @@
 
     <!-- Validation / Confirmation Modal (SLDS) -->
     <template if:true={isModalOpen}>
-        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
             <div class="slds-modal__container">
                 <header class="slds-modal__header">
-                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
-                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
                         <span class="slds-assistive-text">Close</span>
                     </button>
                     <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Confirm Update</h2>
                 </header>
                 <div class="slds-modal__content slds-var-p-around_medium" id="modal-content-id-1">
-                    <p>Are you sure you want to update the level for the {totalSelectedRowsCount} selected account(s)?</p>
+                    <p>Are you sure you want to update the level for the {totalSelectedRowsCount} selected account(s)?
+                    </p>
                 </div>
                 <footer class="slds-modal__footer">
                     <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>

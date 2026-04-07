@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "Salesforce DX": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@salesforce/mcp@latest",
+        "--orgs",
+        "DEFAULT_TARGET_ORG",
+        "--toolsets",
+        "orgs,metadata,data,users,testing,lwc-experts,code-analysis,scale-products",
+        "--tools",
+        "run_apex_test,run_soql_query,deploy_metadata,retrieve_metadata,scan_apex_class_for_antipatterns",
+        "--allow-non-ga-tools"
+      ]
+    }
+  }
+}
